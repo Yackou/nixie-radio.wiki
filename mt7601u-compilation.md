@@ -3,16 +3,14 @@ This page tries to explain how to get MT7601u based wifi USB dongles on Raspberr
 The instructions below were based on the (very helpful) following pages:
 * [MediaTek MT7601 USB WIFI on the Raspberry Pi](http://groenholdt.net/Computers/RaspberryPi/MediaTek-MT7601-USB-WIFI-on-the-Raspberry-Pi/MediaTek-MT7601-USB-WIFI-on-the-Raspberry-Pi.html)
 * <https://github.com/porjo/mt7601>
+
 As usual, the errors are mine, not theirs.
 
-Some adjustments were necessary, however, because:
+Some adjustments were necessary, because:
 * the kernel in the current Raspbian image from raspberrypi.org doesn't match the tip of the raspberry pi kernel master branch,
 * the Raspberry Pi 2 uses a specific kernel/config,
 * the default driver from Mediatek doesn't compile with newer kernel versions (such as the ones now provided by Raspbian).
 
-
-
-Bus 001 Device 005: ID 148f:7601 Ralink Technology, Corp.
 
 ## Misc. updates (optional)
 Become root.

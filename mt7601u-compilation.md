@@ -1,4 +1,4 @@
-This page tries to explain how to get mt7601u based wifi USB dongles on Raspberry Pi boards. The procedure is geared towards Raspbian, but it should work with minimal changes on any distribution using kernel providing by the Raspberry Pi foundation.
+This page tries to explain how to get MT7601u based wifi USB dongles on Raspberry Pi boards. The procedure is geared towards Raspbian, but it should work with minimal changes on any distribution using kernel providing by the Raspberry Pi foundation.
 
 The instructions below were based on the (very helpful) following pages:
 * [MediaTek MT7601 USB WIFI on the Raspberry Pi](http://groenholdt.net/Computers/RaspberryPi/MediaTek-MT7601-USB-WIFI-on-the-Raspberry-Pi/MediaTek-MT7601-USB-WIFI-on-the-Raspberry-Pi.html)

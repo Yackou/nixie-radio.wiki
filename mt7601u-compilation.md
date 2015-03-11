@@ -1,4 +1,6 @@
-This page tries to explain how to get MT7601u based wifi USB dongles on Raspberry Pi boards. The procedure is geared towards Raspbian, but it should work with minimal changes on any distribution using kernel providing by the Raspberry Pi foundation.
+#Supporting MT7601u Wifi USB dongles on Raspberry Pi boards (models A, B, B+, 2B+)
+
+This page tries to explain how to get wifi USB dongles based on the MT7601u chipset working on Raspberry Pi boards. The procedure is geared towards the Raspbian distribution, but it should work with minimal changes on any distribution using kernels provided by the Raspberry Pi foundation.
 
 The instructions below were based on the (very helpful) following pages:
 * [MediaTek MT7601 USB WIFI on the Raspberry Pi](http://groenholdt.net/Computers/RaspberryPi/MediaTek-MT7601-USB-WIFI-on-the-Raspberry-Pi/MediaTek-MT7601-USB-WIFI-on-the-Raspberry-Pi.html)
@@ -7,9 +9,10 @@ The instructions below were based on the (very helpful) following pages:
 As usual, the errors are mine, not theirs.
 
 Some adjustments were necessary, because:
-* the kernel in the current Raspbian image from raspberrypi.org doesn't match the tip of the raspberry pi kernel master branch,
+* the kernel in the current Raspbian image from raspberrypi.org doesn't match the tip of the official Raspberry Pi kernel master branch,
 * the Raspberry Pi 2 uses a specific kernel/config,
 * the default driver from Mediatek doesn't compile with newer kernel versions (such as the ones now provided by Raspbian).
+
 
 
 ## Misc. updates (optional)
@@ -72,7 +75,7 @@ If the module has loaded OK, you should see mt7601Usta listed in the output of `
 
 If all goes well, you can permanently install the driver with `sudo make install`.
 
-## Raspbian configuration (in progress)
+## Raspbian configuration
 Configure the ra0 interface for DHCP and make it start at boot. Edit /etc/network/interfaces to look like:
 
     auto lo ra0
@@ -84,23 +87,11 @@ Configure the ra0 interface for DHCP and make it start at boot. Edit /etc/networ
     iface ra0 inet dhcp
         wpa-ssid <your Wifi SSID>
         wpa-psk <your Wifi password>
-    iface default inet dhcp
 
-Then add your WIFI name and key to /etc/wpa_supplicant/wpa_supplicant.conf:
-
-    ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
-    update_config=1
-
-    network={
-        ssid="YOURWIFINAME"
-        key_mgmt=WPA-PSK
-        psk="YOURPASSWORD"
-    }
-
-The wireless network is then brought up by:
+The wireless network can then be brought up by:
 
     ifup ra0
 
 or a reboot.
 
-
+Note: I was unable to get WEP working. I didn't dig into it, but some of the messages made me suspect it might be a limitation of the MT7601u, or of the driver.

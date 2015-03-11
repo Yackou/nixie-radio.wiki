@@ -95,3 +95,6 @@ The wireless network can then be brought up by:
 or a reboot.
 
 Note: I was unable to get WEP working. I didn't dig into it, but some of the messages made me suspect it might be a limitation of the MT7601u, or of the driver.
+
+
+Derived from [MediaTek MT7601 USB WIFI on the Raspberry Pi](http://groenholdt.net/Computers/RaspberryPi/MediaTek-MT7601-USB-WIFI-on-the-Raspberry-Pi/MediaTek-MT7601-USB-WIFI-on-the-Raspberry-Pi.html) by [Martin Bo Kristensen Grønholdt](http://groenholdt.net), used under [CC BY-NC 4.0](http://creativecommons.org/licenses/by-nc/4.0/).

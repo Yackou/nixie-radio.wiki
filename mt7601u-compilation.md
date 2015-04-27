@@ -55,10 +55,12 @@ Download latest updates.
     # make modules_prepare
 
 ### Download the module symbols of the current kernel, to avoid having to recompile the kernel.  
-For Raspberry Pi boards models A, B, B+ (using BCM2835 SoC), this is the file extra/Module.symvers, for a Raspberry Pi 2 board model B+ (using BCM2836 SoC) this is the file extra/Module7.symvers. The commit id to use is the one noted down above in step 2., so in my case I ended up with the following command:
+For Raspberry Pi boards models A, B, B+ (using BCM2835 SoC), this is the file extra/Module.symvers, for a Raspberry Pi 2 board model B+ (using BCM2836 SoC) this is the file extra/Module7.symvers. Despite the 2 different names, the file always needs to be named Module.symvers in the kernel sources, so in the case of a Raspberry Pi 2 board you'll need to rename it. The commit id to use is the one noted down above in step 2., so in my case I ended up with the following commands:
 
     # wget https://github.com/raspberrypi/firmware/raw/47bd0f0f46bc053d8e21655e3a69c4a73ae19b41/extra/Module7.symvers
+    # mv Module7.symvers Module.symvers
 (simply replace the commit id and filename to match your setup)
+
 
 ## Driver compilation
 Now that the proper kernel headers/config/symbols are in place, get the MT7601 USB driver from porjo's repository and build it. Switch back to a regular user, then:
